@@ -1,0 +1,14 @@
+<div class="profile-container" *ngIf="!loading; else loadingTpl">
+
+  <h2>Your Profile</h2>
+
+  <div class="profile-card">
+    <p><strong>User ID:</strong> {{ user.id }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+  </div>
+
+</div>
+
+<ng-template #loadingTpl>
+  <p>Loading profile...</p>
+</ng-template>

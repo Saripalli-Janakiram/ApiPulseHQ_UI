@@ -1,0 +1,87 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  transition: all 0.3s ease;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      &.active,
+      &:hover {
+        background: #334155;
+        color: white;
+      }
+    }
+
+    .logout {
+      margin-top: auto;
+      color: #f87171;
+
+      &:hover {
+        background: #7f1d1d;
+        color: white;
+      }
+    }
+  }
+}
+
+/* Collapsed Sidebar */
+.layout.collapsed .sidebar {
+  width: 70px;
+  padding: 20px 10px;
+}
+
+
+/* Main Area */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  height: 60px;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 20px;
+
+  .toggle-btn {
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+/* Page Content */
+.content {
+  padding: 20px;
+  overflow-y: auto;
+}

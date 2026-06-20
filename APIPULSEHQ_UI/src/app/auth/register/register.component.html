@@ -1,0 +1,54 @@
+<div class="auth-container">
+
+  <h2>Create Account</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <!-- Username -->
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" formControlName="username" />
+      <span class="error" *ngIf="form.get('username')?.touched && form.get('username')?.invalid">
+        Username is required
+      </span>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email" />
+      <span class="error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+        Valid email is required
+      </span>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" formControlName="password" />
+      <span class="error" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+        Password must be at least 6 characters
+      </span>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">Register</button>
+
+  </form>
+
+  <p class="switch">
+    Already have an account?
+    <a routerLink="/auth/login">Login</a>
+  </p>
+
+</div>
+
+<!-- Popup -->
+@if (errorMessage) {
+  <div class="popup-backdrop">
+    <div class="popup">
+      <h3>Error</h3>
+      <p>{{ errorMessage }}</p>
+      <button (click)="closePopup()">OK</button>
+    </div>
+  </div>
+}

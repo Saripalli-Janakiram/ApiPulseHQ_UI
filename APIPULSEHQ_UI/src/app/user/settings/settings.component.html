@@ -1,0 +1,28 @@
+<div class="settings-container">
+
+  <h2>Profile Settings</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" formControlName="username">
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email">
+    </div>
+
+    <div class="form-group">
+      <label>New Password (optional)</label>
+      <input type="password" formControlName="password">
+    </div>
+
+    <button type="submit">Save Changes</button>
+
+  </form>
+
+  <p class="success" *ngIf="message">{{ message }}</p>
+
+</div>
